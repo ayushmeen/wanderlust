@@ -4,6 +4,9 @@ body {
   flex-direction: column!important;
   min-height: 100vh!important;
 }
+  html, body {
+    height: 100%;
+  }
 .container {
   flex: 1!important;
 }
@@ -120,3 +123,112 @@ body {
     border: none!important;
     color: white!important;
 }
+
+ #map {
+    height: 400px;              /* Adjustable map height */
+    width: 100%;                /* Full width */
+    border-radius: 15px;        /* Soft rounded corners */
+    margin-top: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Subtle depth */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  #map:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Optional: make map responsive */
+  @media (max-width: 768px) {
+    #map {
+      height: 300px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    #map {
+      height: 250px;
+    }
+  }
+
+  .btn-search{
+   background-color: #fe424d;
+   color: #fff;
+   border-radius: 25px;
+   padding:0 1rem 0 1rem ;
+    font-size: 0.8rem;
+  }
+  .btn-search:hover{
+   background-color: #fe424d;
+   color: #fff;
+  }
+  .btn-search i{
+    display: inline;
+    margin-right:0.5rem ;
+  }
+  .search-inp{
+    border-radius: 25px;
+    padding: 0.5rem 3rem 0.5rem 3rem;
+    font-size: 0.8rem;
+  }
+
+
+    #filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter {
+      opacity: 0.8;
+    }
+
+    .filter:hover {
+      opacity: 1;
+      cursor: pointer;
+    }
+
+    .filter p {
+      font-size: 0.8rem;
+    }
+
+    .tax {
+      display: none;
+    }
+
+  @media (max-width: 991px) {
+    .row.g-2.align-items-center {
+      justify-content: center;
+    }
+  }
+  
+  @media (max-width: 800px) {
+    .row.g-2.align-items-center > .col-auto {
+      flex: 0 0 33.3333%; /* 3 icons per row */
+      max-width: 33.3333%;
+      justify-content: center;
+      display: flex;
+    }
+  }
+
+
+  /* Fix navbar collapse responsiveness */
+  @media (max-width: 767px) {
+    .navbar-collapse {
+      height: 100vh;
+      background-color: white;
+    }
+    
+    .navbar-nav {
+      margin-left: 0 !important;
+    }
+    
+    /* Stack search form vertically on mobile */
+    .navbar-nav form.d-flex {
+      width: 100%;
+      height: 100%;
+
+    }
+    
+    
+  }

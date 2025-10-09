@@ -1,14 +1,22 @@
+if(process.env.NODE_ENV != "production"){
+    require("dotenv").config();
+}
+
 const express = require("express")
 const mongoose = require("mongoose")
 const path = require("path")
 const methodOverride = require("method-override");
 const app = express()
 const ejsMate = require("ejs-mate");
-const listings = require("./routes/listing.js");
-const reviews = require("./routes/reviews.js");
+const listingRouter = require("./routes/listing.js");
+const reviewRouter = require("./routes/reviews.js");
 const session = require("express-session");
+const MongoStore = require('connect-mongo');
 const flash = require("connect-flash");
-
+const passport = require("passport");
+const localStrategy = require("passport-local");
+const User = require("./models/user.js")
+const userRouter = require("./routes/user.js");
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -17,43 +25,63 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "public")));
 
+const MongoAtlas =process.env.MONGO_ATLAS
+
+const store = MongoStore.create({
+    mongoUrl:MongoAtlas,
+    crypto:{
+        secret:process.env.SECRET,
+    },
+    touchAfter:24*3600,
+})
+
+store.on("error", ()=>{
+    console.log("Error in MONGO SESSION STORE",err)
+})
+
 const sessionOptions = {
-    secret: "mysupersecret",
+    store,
+    secret:process.env.SECRET,
     resave: false,
-    saveUninitialized: true ,
+    saveUninitialized: true,
     cookie: {
-        expires: Date.now() +7 * 24 * 60 * 60 * 1000,
+        expires: Date.now() + 7 * 24 * 60 * 60 * 1000,
         maxAge: 7 * 24 * 60 * 60 * 1000,
         httpOnly: true,
     }
 };
 
-app.get("/", (req, res) => {
-    res.send("Welcome to the WanderLust API")
-})
 
 app.use(session(sessionOptions));
 app.use(flash());
 
-app.use((req,res,next) =>{
+app.use(passport.initialize());
+app.use(passport.session());
+passport.use(new localStrategy(User.authenticate()));
+
+passport.serializeUser(User.serializeUser())
+passport.deserializeUser(User.deserializeUser())
+
+app.use((req, res, next) => {
     res.locals.success = req.flash("success")
     res.locals.error = req.flash("error")
+    res.locals.currUser= req.user
     next();
 })
 
-const Mongo_url = 'mongodb://127.0.0.1:27017/wanderlust'
+
 main().then(() => {
     console.log("Connected to MongoDB");
 }).catch(err => console.log(err));
 
 async function main() {
-    await mongoose.connect(Mongo_url);
+    await mongoose.connect(MongoAtlas);
 }
 
 
-
-app.use("/listings", listings);
-app.use("/listings/:id/reviews", reviews);
+app.use("/listings", listingRouter);
+app.use("/listings/:id/reviews", reviewRouter);
+app.use("/", userRouter)
 
 
 

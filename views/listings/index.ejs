@@ -1,20 +1,105 @@
 <% layout("layouts/boilerplate") %>
-<h1>All Listings</h1>
-<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-  <% listings.forEach(listing => { %>
-    <a href="/listings/<%= listing.id %>" class="listing-link">
-    <div class="col">
-      <div class="card">
-        <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.title %>" style="height: 20rem;">
-        <div class="card-img-overlay"></div>
-        <div class="card-body">
-          <p class="card-text">
-            <b><%= listing.title %></b><br>
-            &#8377;<%= listing.price %>
-          </p>
+  <!-- <h1>All Listings</h1> -->
+  
+<div class="container-fluid py-3 shadow-sm border rounded-4 mb-4">
+  <div class="row g-2 align-items-center">
+
+    <!-- Icons -->
+    <div class="col-auto filter d-flex flex-column align-items-center px-2 py-4">
+      <i class="fa-solid fa-fire fs-5 text-danger mb-1"></i>
+      <p class="mb-0 small fw-semibold text-center">Trending</p>
+    </div>
+
+    <div class="col-auto filter d-flex flex-column align-items-center px-2 py-1">
+      <i class="fa-solid fa-bed fs-5 text-primary mb-1"></i>
+      <p class="mb-0 small fw-semibold text-center">Rooms</p>
+    </div>
+
+    <div class="col-auto filter d-flex flex-column align-items-center px-2 py-1">
+      <i class="fa-solid fa-mountain-city fs-5 text-secondary mb-1"></i>
+      <p class="mb-0 small fw-semibold text-center">Iconic Cities</p>
+    </div>
+
+    <div class="col-auto filter d-flex flex-column align-items-center px-2 py-1">
+      <i class="fa-solid fa-mountain fs-5 text-success mb-1"></i>
+      <p class="mb-0 small fw-semibold text-center">Mountains</p>
+    </div>
+
+    <div class="col-auto filter d-flex flex-column align-items-center px-2 py-1">
+      <i class="fa-solid fa-person-swimming fs-5 text-info mb-1"></i>
+      <p class="mb-0 small fw-semibold text-center">Pools</p>
+    </div>
+
+    <div class="col-auto filter d-flex flex-column align-items-center px-2 py-1">
+      <i class="fa-solid fa-campground fs-5 text-warning mb-1"></i>
+      <p class="mb-0 small fw-semibold text-center">Camping</p>
+    </div>
+
+    <div class="col-auto filter d-flex flex-column align-items-center px-2 py-1">
+      <i class="fa-solid fa-cow fs-5 text-dark mb-1"></i>
+      <p class="mb-0 small fw-semibold text-center">Farm</p>
+    </div>
+
+    <div class="col-auto filter d-flex flex-column align-items-center px-2 py-1">
+      <i class="fa-solid fa-snowflake fs-5 text-primary mb-1"></i>
+      <p class="mb-0 small fw-semibold text-center">Arctic</p>
+    </div>
+
+    <div class="col-auto filter d-flex flex-column align-items-center px-2 py-1">
+      <i class="fa-solid fa-umbrella-beach fs-5 text-warning mb-1"></i>
+      <p class="mb-0 small fw-semibold text-center">Beach</p>
+    </div>
+
+    <!-- Toggle -->
+    <div class="col-12 col-lg-auto ms-lg-auto d-flex justify-content-center mt-2 mt-lg-0">
+      <div class="px-3 py-2 border rounded-4">
+        <div class="form-check form-switch d-flex align-items-center justify-content-center">
+          <input class="form-check-input me-2 border border-dark" type="checkbox" id="switchCheckDefault">
+          <label class="form-check-label small fw-semibold" for="switchCheckDefault">
+            Display total after taxes
+          </label>
         </div>
       </div>
     </div>
-    </a>
-  <% }) %>
+
+  </div>
 </div>
+
+<!-- Custom CSS for Small Screens -->
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <% listings.forEach(listing=> { %>
+      <a href="/listings/<%= listing.id %>" class="listing-link">
+        <div class="col">
+          <div class="card">
+            <img src="<%= listing.image.url %>" class="card-img-top" alt="<%= listing.title %>" style="height: 20rem;">
+            <div class="card-img-overlay"></div>
+            <div class="card-body">
+              <p class="card-text">
+                <b>
+                  <%= listing.title %>
+                </b><br>
+                &#8377;<%= listing.price %> / night&nbsp; &nbsp;<span class="tax">+18% GST</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </a>
+      <% }) %>
+  </div>
+
+  <script>
+    let el = document.getElementById("switchCheckDefault");
+    el.addEventListener("click", () => {
+      let el2 = document.getElementsByClassName("tax");
+
+      for (info of el2) {
+        if (info.style.display != "inline") {
+          info.style.display = "inline";
+        }
+        else {
+          info.style.display = "none"
+        }
+      }
+    })
+  </script>
